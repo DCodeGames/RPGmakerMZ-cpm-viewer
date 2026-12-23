@@ -10,7 +10,7 @@
    - **線上說明書與更新日誌**：[前往閱讀 ReadMe (繁中 / 日本語 / English)](https://dcodegames.github.io/RPGmakerMZ-cpm-viewer/ReadMe.html)
    - **範例專案與外掛下載**：[前往 Releases 下載 CPM_Atlas_v0.60](https://github.com/DCodeGames/RPGmakerMZ-cpm-viewer/releases/tag/CPM_Atlas_v0.60)
 2. **線上版立繪檢視工具（Web Viewer）**
-   - **線上開啟（免安裝）**：[https://dcodegames.github.io/RPGmakerMZ-cpm-viewer/](https://dcodegames.github.io/RPGmakerMZ-cpm-viewer/)
+   - **線上開啟（免安裝）**：[https://dcodegames.github.io/RPGmakerMZ-cpm-viewer/cpm-viewer/](https://dcodegames.github.io/RPGmakerMZ-cpm-viewer/cpm-viewer/)
 3. **本地腳本與對白快速檢視雙工具（D_LoadTools）**
    - **工具包下載**：[前往 Releases 下載 D_LoadTools v0.5](https://github.com/DCodeGames/RPGmakerMZ-cpm-viewer/releases/tag/v0.5)
 
@@ -27,7 +27,7 @@
 ### 2. 線上版立繪檢視工具 (Web Viewer)
 * **用途**：純前端離線運算工具，直接讀取本機 RPG Maker MZ 專案目錄並即時組裝立繪差分，支援同步渲染 TexturePacker 圖集切片與傳統多層子目錄散圖，調整完畢可直接匯出 `DCvar({...});` 變數控制腳本（**所有資料皆於本機記憶體運算，不會上傳至任何伺服器**）。
 * **使用步驟**：
-  1. 使用 **Chrome** 或 **Edge** 開啟 [立繪檢視器網頁](https://dcodegames.github.io/RPGmakerMZ-cpm-viewer/)。
+  1. 使用 **Chrome** 或 **Edge** 開啟 [立繪檢視器網頁](https://dcodegames.github.io/RPGmakerMZ-cpm-viewer/cpm-viewer/)。
   2. 點擊頂部 **「📁 選擇 RPG Maker 專案目錄」**，選取包含 `js/` 與 `img/` 的專案根目錄並允許檢視權限。
   3. 於左側控制面板調整各部位變數數值，右側畫布即時預覽組裝結果（支援畫布縮放與 X/Y 偏移視角調整）。
   4. 勾選需導出的變數項目，點擊下方 **「複製腳本」** 即可取得 `DCvar` 指令（超過字元限制時支援一鍵下載 `.txt`）。
