@@ -2,32 +2,17 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <title>RM 立繪預覽工具 (Web 版)</title>
-  <link rel="stylesheet" href="style.css">
+  <meta http-equiv="refresh" content="0; url=./cpm-viewer/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RM 立繪預覽工具 — 導向中</title>
+  <script>location.replace('./cpm-viewer/');</script>
+  <style>
+    body { margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center; background: #16181c; color: #e2e6ec; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; font-size: 14px; }
+    a { color: #4a9eff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
 </head>
 <body>
-
-  <!-- 左側控制邊欄 -->
-  <div id="sidebar">
-    <div class="top-bar">
-      <button id="btn-select-project" class="btn-project">📁 選擇 RPG Maker 專案目錄</button>
-    </div>
-    <div id="var-inputs"></div>
-  </div>
-
-  <!-- 右側主預覽與輸出區域 -->
-  <div id="main-view">
-    <div id="preview-container"></div>
-    <div id="output-area">
-      <textarea id="js-code" readonly></textarea>
-      <button id="copy-btn">複製腳本</button>
-    </div>
-  </div>
-
-
-<!-- 模組載入 -->
-  <script src="cpm-core.js"></script>
-  <script src="web-adapter.js"></script>
-  <script src="app.js"></script>
+  <p>正在導向至新版立繪預覽工具… 若未自動跳轉，請點此：<a href="./cpm-viewer/">開啟 CPM 立繪預覽工具</a></p>
 </body>
 </html>
