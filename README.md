@@ -11,8 +11,9 @@
    - **範例專案與外掛下載**：[前往 Releases 下載 CPM_Atlas_v0.60](https://github.com/DCodeGames/RPGmakerMZ-cpm-viewer/releases/tag/CPM_Atlas_v0.60)
 2. **線上版立繪檢視工具（Web Viewer）**
    - **線上開啟（免安裝）**：[https://dcodegames.github.io/RPGmakerMZ-cpm-viewer/cpm-viewer/](https://dcodegames.github.io/RPGmakerMZ-cpm-viewer/cpm-viewer/)
-3. **本地腳本與對白快速檢視雙工具（D_LoadTools）**
-   - **工具包下載**：[前往 Releases 下載 D_LoadTools v0.5](https://github.com/DCodeGames/RPGmakerMZ-cpm-viewer/releases/tag/v0.5)
+3. **本地三合一事件 / 腳本 / 台詞檢視編輯工具（D_LoadTools）**
+   - **線上使用說明書**：[前往閱讀 D_LoadTools v2.4 手冊 (繁中 / 日本語 / English)](https://dcodegames.github.io/RPGmakerMZ-cpm-viewer/D_LoadTools/)
+   - **工具包下載**：[前往 Releases 下載 D_LoadTools v2.4](https://github.com/DCodeGames/RPGmakerMZ-cpm-viewer/releases/tag/D_LoadTools_v2.4)
 
 ---
 
@@ -34,9 +35,10 @@
 
 ---
 
-### 3. 本地腳本與對白快速檢視雙工具 (D_LoadTools)
-* **用途**：因涉及專案資料庫（`data/`）的檔案寫回，基於資料安全性獨立為本機桌面端管線工具：
-  * **對白日誌處理工具 (Log Utility)**：讀取專案事件與對白文本，支援批次導出與寫回。
-  * **腳本資料替換工具 (Script Utility)**：針對全地圖事件內的腳本指令進行批次檢視與安全替換。
+### 3. 本地三合一編輯工具 (D_LoadTools v2.4)
+* **用途**：專為 RPG Maker MZ 打造的本機三合一工具（詳細操作與截圖請參閱 [D_LoadTools v2.4 使用說明書](https://dcodegames.github.io/RPGmakerMZ-cpm-viewer/D_LoadTools/)，工具包請至 [Releases 下載](https://github.com/DCodeGames/RPGmakerMZ-cpm-viewer/releases/tag/D_LoadTools_v2.4)）：
+  * **台詞頁面 (Dialogs)**：讀取專案事件與對白文本，支援批次搜尋／取代與寫回。
+  * **腳本頁面 (Scripts)**：針對地圖、移動路線、條件分歧、公共／戰鬥事件腳本進行批次檢視與安全替換。
+  * **事件頁面 (Events)**：完整檢視與編輯事件指令序列，支援指令代碼過濾與常用下拉清單。
 * **注意事項**：
-  * 目前為 `Pre-release` 測試版，執行任何涉及寫回專案的操作前，**請務必先行手動備份專案的 `data/` 資料夾**。
+  * 執行任何涉及寫回專案的操作前，**請務必先行手動備份專案的 `data/` 資料夾**；任何儲存動作皆會觸發 RPG Maker MZ 編輯器自動 reload。
