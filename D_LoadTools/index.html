@@ -23,12 +23,8 @@
         <a href="../cpm-viewer/">CPM Web Viewer</a>
         &nbsp;|&nbsp;
         <a href="../ReadMe.html">CPM Atlas Manual</a>
-        
-&nbsp;|&nbsp;
-        
-<a href="https://github.com/DCodeGames/RPGmakerMZ-cpm-viewer/releases/tag/D_LoadTools_v2.4">Download v2.4</a>
-
-
+        &nbsp;|&nbsp;
+        <a href="https://github.com/DCodeGames/RPGmakerMZ-cpm-viewer/releases/tag/D_LoadTools_v2.4">Download v2.4</a>
       </div>
     </header>
 
@@ -38,14 +34,15 @@
         <strong>⚠ 重要警示（使用前必讀）</strong>
         <ul>
           <li><strong>強烈建議使用前先備份原始 <code>data</code> 資料夾</strong>，以避免批次取代或誤改造成無法復原的資料損失。</li>
-          <li>在工具上進行<strong>任何儲存動作</strong>後，都會觸發 RPG Maker MZ 編輯器自動 reload。</li>
-          <li>如果儲存後編輯器<strong>沒有觸發 reload</strong>，代表某個環節卡住未成功寫入，或 CMD 背景視窗進入了閒置狀態——請<strong>嘗試編輯其他欄位後再儲存一次</strong>（或重新整理網頁／重啟工具）。</li>
+          <li>在工具上進行<strong>任何儲存動作</strong>後，RPG Maker MZ 編輯器會自動偵測檔案變動，並<strong>跳出 Reload 確認小視窗（Yes / No）</strong>詢問是否重新讀取最新資料（請按 Yes 載入新內容）。</li>
+          <li>如果儲存後編輯器<strong>沒有跳出 Reload 詢問視窗</strong>，代表某個環節卡住未成功寫入，或 CMD 背景視窗進入了閒置狀態——請<strong>嘗試編輯其他欄位後再儲存一次</strong>（或重新整理網頁／重啟工具）。</li>
         </ul>
       </div>
 
       <section>
         <h2>簡介與啟動方式</h2>
         <p><code>D_LoadTools</code> 是專為 RPG Maker MZ 打造的本機三合一工具（<strong>Dialogs 台詞 / Scripts 腳本 / Events 事件</strong>），共享同一個專案路徑、ID 篩選與外部存檔自動刷新機制。</p>
+        <p><em>※ 因本工具會直接修改並寫入遊戲的 <code>data</code> 檔案，基於檔案安全與權限考量，<strong>不提供線上網頁版使用，僅以本機工具包形式釋出</strong>。</em></p>
         <ul>
           <li>雙擊執行 <code>D_LoadTools.bat</code> 啟動後台伺服器，瀏覽器會自動開啟 <code>http://localhost:3300</code>。</li>
           <li>在 CMD 視窗聚焦時按 <strong><code>F12</code>（單鍵）</strong> 或 <strong><code>Ctrl+C</code></strong> 即可安全停止並直接退出視窗（無須再按 <code>Y</code> 確認）。</li>
@@ -119,14 +116,15 @@
         <strong>⚠ 重要なお知らせ（使用前に必ずお読みください）</strong>
         <ul>
           <li><strong>使用前に必ず元の <code>data</code> フォルダをバックアップしてください。</strong>一括置換や誤編集によるデータ破損を防ぎます。</li>
-          <li>ツール上で<strong>保存操作を行うと</strong>、RPG Maker MZ エディタの自動 reload がトリガーされます。</li>
-          <li>保存後にエディタが <strong>reload されない場合</strong>、処理が途中で止まって書き込めていないか、CMD ウィンドウがアイドル状態に入っている可能性があります。<strong>別の項目を軽く編集して再度保存してみる</strong>か、ページ再読み込み／ツール再起動をお試しください。</li>
+          <li>ツール上で<strong>保存操作を行うと</strong>、RPG Maker MZ エディタがファイル変更を検知し、<strong>「再読み込み（Reload / Yes・No）」の確認ダイアログ</strong>が表示されます（Yes を選択すると最新内容が読み込まれます）。</li>
+          <li>保存後にエディタ側で <strong>Reload 確認ダイアログが表示されない場合</strong>、処理が途中で止まって書き込めていないか、CMD ウィンドウがアイドル状態に入っている可能性があります。<strong>別の項目を軽く編集して再度保存してみる</strong>か、ページ再読み込み／ツール再起動をお試しください。</li>
         </ul>
       </div>
 
       <section>
         <h2>概要と起動方法</h2>
         <p><code>D_LoadTools</code> は RPG Maker MZ 向けのローカル 3-in-1 ツール（<strong>Dialogs 文章 / Scripts スクリプト / Events イベント</strong>）です。プロジェクトパス・ID 絞込・外部保存の自動リロードをすべて共有します。</p>
+        <p><em>※ 本ツールはゲームの <code>data</code> ファイルを直接書き換えるため、安全性と権限の都合上、<strong>オンライン Web 版は提供せずローカル版のみ配布しています</strong>。</em></p>
         <ul>
           <li><code>D_LoadTools.bat</code> をダブルクリックするとローカルサーバーが起動し、自動で <code>http://localhost:3300</code> が開きます。</li>
           <li>CMD ウィンドウ選択時に <strong><code>F12</code>（単一キー）</strong> または <strong><code>Ctrl+C</code></strong> を押すと、<code>Y</code> の確認なしで安全に終了しウィンドウが閉じます。</li>
@@ -200,14 +198,15 @@
         <strong>⚠ Important Warning (Read Before Use)</strong>
         <ul>
           <li><strong>Always back up your original <code>data</code> folder before using this tool</strong> to prevent accidental loss during edits or batch replacements.</li>
-          <li><strong>Every save action</strong> in the tool triggers an automatic reload in the RPG Maker MZ editor.</li>
-          <li>If the editor <strong>does not reload</strong> after saving, the write may have stalled or the CMD window may have gone idle — <strong>try editing another field and saving again</strong> (or refresh the page / restart the tool).</li>
+          <li>After <strong>any save action</strong> in the tool, the RPG Maker MZ editor detects the file change and <strong>pops up a Reload confirmation dialog (Yes / No)</strong> asking whether to load the updated data.</li>
+          <li>If the editor <strong>does not show the Reload prompt</strong> after saving, the write may have stalled or the CMD window may have gone idle — <strong>try editing another field and saving again</strong> (or refresh the page / restart the tool).</li>
         </ul>
       </div>
 
       <section>
         <h2>Overview &amp; Startup</h2>
         <p><code>D_LoadTools</code> is a local 3-in-1 workflow utility for RPG Maker MZ (<strong>Dialogs / Scripts / Events</strong>) sharing one project path, ID filter, and automatic external-change sync.</p>
+        <p><em>* Because this tool writes directly to your game's <code>data</code> files, it is <strong>released strictly as a local desktop package</strong> and is not offered as an online web tool.</em></p>
         <ul>
           <li>Run <code>D_LoadTools.bat</code> to start the local server and open <code>http://localhost:3300</code> automatically.</li>
           <li>Focus the CMD window and press <strong><code>F12</code> (single key)</strong> or <strong><code>Ctrl+C</code></strong> to shut down safely and close the window immediately (no <code>Y/N</code> prompt).</li>
