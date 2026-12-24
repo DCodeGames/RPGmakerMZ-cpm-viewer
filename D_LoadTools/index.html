@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>D_LoadTools v2.4 使用說明書</title>
+  <link rel="stylesheet" href="../Readme/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="lang-switcher">
+      <button type="button" class="lang-btn-tab active" onclick="switchLang('tw')">繁體中文</button>
+      <button type="button" class="lang-btn-tab" onclick="switchLang('jp')">日本語</button>
+      <button type="button" class="lang-btn-tab" onclick="switchLang('en')">English</button>
+    </div>
+
+    <header>
+      <h1>D_LoadTools <span class="badge">v2.4</span></h1>
+      <div class="source-link" style="margin-top: 12px;">
+        <a href="https://github.com/DCodeGames/RPGmakerMZ-cpm-viewer">GitHub Repository</a>
+        &nbsp;|&nbsp;
+        <a href="../cpm-viewer/">CPM Web Viewer</a>
+        &nbsp;|&nbsp;
+        <a href="../ReadMe.html">CPM Atlas Manual</a>
+      </div>
+    </header>
+
+    <!-- ==================== 繁體中文 ==================== -->
+    <div id="content-tw" class="lang-section active">
+      <div class="unsupported-box">
+        <strong>⚠ 重要警示（使用前必讀）</strong>
+        <ul>
+          <li><strong>強烈建議使用前先備份原始 <code>data</code> 資料夾</strong>，以避免批次取代或誤改造成無法復原的資料損失。</li>
+          <li>在工具上進行<strong>任何儲存動作</strong>後，都會觸發 RPG Maker MZ 編輯器自動 reload。</li>
+          <li>如果儲存後編輯器<strong>沒有觸發 reload</strong>，代表某個環節卡住未成功寫入，或 CMD 背景視窗進入了閒置狀態——請<strong>嘗試編輯其他欄位後再儲存一次</strong>（或重新整理網頁／重啟工具）。</li>
+        </ul>
+      </div>
+
+      <section>
+        <h2>簡介與啟動方式</h2>
+        <p><code>D_LoadTools</code> 是專為 RPG Maker MZ 打造的本機三合一工具（<strong>Dialogs 台詞 / Scripts 腳本 / Events 事件</strong>），共享同一個專案路徑、ID 篩選與外部存檔自動刷新機制。</p>
+        <ul>
+          <li>雙擊執行 <code>D_LoadTools.bat</code> 啟動後台伺服器，瀏覽器會自動開啟 <code>http://localhost:3300</code>。</li>
+          <li>在 CMD 視窗聚焦時按 <strong><code>F12</code>（單鍵）</strong> 或 <strong><code>Ctrl+C</code></strong> 即可安全停止並直接退出視窗（無須再按 <code>Y</code> 確認）。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>1. 台詞頁面（Dialogs）</h2>
+        <div class="img-wrapper">
+          <img src="img/manual_log.png" alt="D_LoadTools Dialogs 介面標註圖" style="max-width:100%;height:auto;border-radius:6px;border:1px solid #2d2d35;">
+        </div>
+        <div class="img-caption">圖 1：台詞檢視與批次編輯介面</div>
+        <ol>
+          <li><strong>工具切換列</strong>：在 <code>Dialogs</code>（台詞）、<code>Scripts</code>（腳本）、<code>Events</code>（事件）三個工具間切換。</li>
+          <li><strong>Save All</strong>：一次儲存三個分頁中所有尚未存檔的修改。</li>
+          <li><strong>專案路徑與 Set Path</strong>：設定遊戲 <code>data</code> 資料夾路徑（三頁共用並自動記憶上次路徑）。</li>
+          <li><strong>語言切換</strong>：即時切換介面語言（<code>繁中</code> / <code>日本語</code> / <code>EN</code>）。</li>
+          <li><strong>ID 快速過濾</strong>：支援 <code>map.event.page</code> 格式（例如 <code>10.1.2</code>、<code>0.0.3</code> 只看第 3 頁、<code>ce3</code> 公共事件、<code>tr2</code> 戰鬥事件，或直接輸入名稱關鍵字）。</li>
+          <li><strong>內容搜尋</strong>：即時搜尋說話者名稱與台詞內文，支援以分號 <code>;</code> 分隔多關鍵字 AND 搜尋（例如 <code>dcpic;50</code>）。</li>
+          <li><strong>批次取代列</strong>：指定範圍（留空＝全部）進行尋找／取代，支援多行貼上、<code>Regex</code> 正則表示式與勾選 <code>Text</code>（內文）／<code>Name</code>（說話者）。</li>
+          <li><strong>Save Whole Map</strong>：一次儲存目前這張地圖裡所有已修改的台詞。</li>
+          <li><strong>單筆台詞控制區</strong>：修改說話者名稱、<code>bk</code> 背景樣式、<code>win</code> 視窗位置、<code>+</code> 在此則後插入空白台詞，以及 <code>Save</code> 單筆存檔。</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>2. 腳本頁面（Scripts）</h2>
+        <div class="img-wrapper">
+          <img src="img/manual_script.png" alt="D_LoadTools Scripts 介面標註圖" style="max-width:100%;height:auto;border-radius:6px;border:1px solid #2d2d35;">
+        </div>
+        <div class="img-caption">圖 2：腳本檢視與批次取代介面</div>
+        <ol>
+          <li><strong>ID 快速過濾</strong>：輸入 <code>map.event.page</code> 或名稱快速縮小篩選範圍（與台詞／事件頁同步）。</li>
+          <li><strong>多關鍵字搜尋</strong>：支援 <code>;</code> 分隔 AND 搜尋（圖中 <code>dcvar;34</code> 會同時比對 <code>dcvar</code> 與獨立數字 <code>34</code>，不會誤中 <code>134</code> 或 <code>340</code>）。</li>
+          <li><strong>批次取代列</strong>：對指定範圍與已勾選類別的腳本進行尋找／取代並自動寫檔（支援 <code>Regex</code>）。</li>
+          <li><strong>腳本來源分類勾選</strong>：選擇要顯示與批次取代的來源類型：<code>Map</code>（地圖事件）、<code>Route</code>（移動路線）、<code>Cond</code>（條件分歧）、<code>CE</code>（公共事件）、<code>Battle</code>（戰鬥事件）。</li>
+          <li><strong>Save Whole Map</strong>：一次儲存目前地圖所有已修改的腳本。</li>
+          <li><strong>腳本資訊與單筆存檔</strong>：顯示指令代碼（例如 <code>Code 355</code>）、事件行號範圍（例如 <code>L48-49</code>）與單筆 <code>Save</code> 按鈕。</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>3. 事件頁面（Events）</h2>
+        <div class="img-wrapper">
+          <img src="img/manual_event.png" alt="D_LoadTools Events 介面標註圖" style="max-width:100%;height:auto;border-radius:6px;border:1px solid #2d2d35;">
+        </div>
+        <div class="img-caption">圖 3：完整事件指令序列檢視與編輯介面</div>
+        <ol>
+          <li><strong>ID 快速過濾</strong>：<strong>最高優先權</strong>，同時篩選左側事件樹以及所有內容搜尋／指令過濾的範圍。</li>
+          <li><strong>內容搜尋</strong>：跨地圖搜尋台詞與腳本內容，支援 <code>;</code> 多關鍵字 AND 搜尋。</li>
+          <li><strong>指令過濾（Cmd filter）</strong>：輸入 RM 指令代碼（單碼如 <code>402</code>，或多碼如 <code>111,122</code>），點選展開下拉可查閱 30 個依代碼排序的常用指令（亦支援輸入關鍵字反查代碼）。</li>
+          <li><strong>左側事件樹</strong>：瀏覽地圖事件、公共事件與戰鬥事件，並顯示各頁的台詞數（<code>L</code>）與腳本數（<code>S</code>）。</li>
+          <li><strong>顯示篩選頁籤</strong>：切換右側指令清單要顯示的項目（<code>All</code> / <code>Messages</code> / <code>Scripts</code> / <code>Others</code>）。</li>
+          <li><strong>Save page</strong>：儲存目前展開的事件頁中所有修改過的台詞與腳本。</li>
+          <li><strong>指令序列清單</strong>：以縮排完整呈現該頁指令；點選藍色 <code>L</code>（台詞）或綠色 <code>S</code>（腳本）列可展開直接編輯，點選其他指令可檢視唯讀原始 JSON。</li>
+        </ol>
+      </section>
+
+      <div class="tip-box">
+        <strong>實用小技巧</strong>
+        <ul>
+          <li><strong>ID 過濾語法</strong>：<code>10</code>＝地圖 10；<code>10.5</code>＝地圖 10 事件 5；<code>10.5.2</code>＝第 2 頁；<code>0.0.3</code>＝所有地圖的第 3 頁；<code>1 2</code>＝多地圖清單；<code>2-5</code>＝範圍；<code>ce3</code>＝公共事件 3；<code>tr2</code>＝戰鬥事件 2。</li>
+          <li><strong>搜尋與取代完全獨立</strong>：<code>;</code> 多關鍵字 AND 語法僅用於即時搜尋／過濾框，<strong>不會影響</strong>批次尋找／取代欄位。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ==================== 日本語 ==================== -->
+    <div id="content-jp" class="lang-section">
+      <div class="unsupported-box">
+        <strong>⚠ 重要なお知らせ（使用前に必ずお読みください）</strong>
+        <ul>
+          <li><strong>使用前に必ず元の <code>data</code> フォルダをバックアップしてください。</strong>一括置換や誤編集によるデータ破損を防ぎます。</li>
+          <li>ツール上で<strong>保存操作を行うと</strong>、RPG Maker MZ エディタの自動 reload がトリガーされます。</li>
+          <li>保存後にエディタが <strong>reload されない場合</strong>、処理が途中で止まって書き込めていないか、CMD ウィンドウがアイドル状態に入っている可能性があります。<strong>別の項目を軽く編集して再度保存してみる</strong>か、ページ再読み込み／ツール再起動をお試しください。</li>
+        </ul>
+      </div>
+
+      <section>
+        <h2>概要と起動方法</h2>
+        <p><code>D_LoadTools</code> は RPG Maker MZ 向けのローカル 3-in-1 ツール（<strong>Dialogs 文章 / Scripts スクリプト / Events イベント</strong>）です。プロジェクトパス・ID 絞込・外部保存の自動リロードをすべて共有します。</p>
+        <ul>
+          <li><code>D_LoadTools.bat</code> をダブルクリックするとローカルサーバーが起動し、自動で <code>http://localhost:3300</code> が開きます。</li>
+          <li>CMD ウィンドウ選択時に <strong><code>F12</code>（単一キー）</strong> または <strong><code>Ctrl+C</code></strong> を押すと、<code>Y</code> の確認なしで安全に終了しウィンドウが閉じます。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>1. 台詞ページ（Dialogs）</h2>
+        <div class="img-wrapper">
+          <img src="img/manual_log.png" alt="D_LoadTools Dialogs 画面説明" style="max-width:100%;height:auto;border-radius:6px;border:1px solid #2d2d35;">
+        </div>
+        <div class="img-caption">図 1：台詞の閲覧・一括編集画面</div>
+        <ol>
+          <li><strong>ツール切替タブ</strong>：<code>Dialogs</code>（文章）・<code>Scripts</code>（スクリプト）・<code>Events</code>（イベント）を切り替えます。</li>
+          <li><strong>Save All</strong>：3 つのタブにある未保存の変更をまとめて保存します。</li>
+          <li><strong>プロジェクトパスと Set Path</strong>：ゲームの <code>data</code> フォルダを指定します（全ツール共通・自動記憶）。</li>
+          <li><strong>言語切替</strong>：表示言語（<code>繁中</code> / <code>日本語</code> / <code>EN</code>）を即座に切り替えます。</li>
+          <li><strong>ID クイック絞込</strong>：<code>map.event.page</code> 形式（例：<code>10.1.2</code>、<code>0.0.3</code>＝3 ページ目のみ、<code>ce3</code> コモン、<code>tr2</code> 戦闘、または名前）に対応。</li>
+          <li><strong>内容検索</strong>：話者名と本文をリアルタイム検索。セミコロン <code>;</code> で複数キーワード AND 検索が可能（例：<code>dcpic;50</code>）。</li>
+          <li><strong>一括置換バー</strong>：指定範囲（空欄＝全体）で検索／置換。複数行、<code>Regex</code>、<code>Text</code>（本文）／<code>Name</code>（話者）の選択に対応。</li>
+          <li><strong>Save Whole Map</strong>：現在のマップ内で編集した台詞をまとめて保存します。</li>
+          <li><strong>個別台詞コントロール</strong>：話者名、<code>bk</code> 背景、<code>win</code> 表示位置、<code>+</code> 空白台詞の挿入、および個別 <code>Save</code>。</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>2. スクリプトページ（Scripts）</h2>
+        <div class="img-wrapper">
+          <img src="img/manual_script.png" alt="D_LoadTools Scripts 画面説明" style="max-width:100%;height:auto;border-radius:6px;border:1px solid #2d2d35;">
+        </div>
+        <div class="img-caption">図 2：スクリプトの閲覧・一括置換画面</div>
+        <ol>
+          <li><strong>ID クイック絞込</strong>：<code>map.event.page</code> や名前で対象を高速に絞り込みます。</li>
+          <li><strong>複数キーワード検索</strong>：<code>;</code> 区切りの AND 検索に対応（図の <code>dcvar;34</code> は <code>dcvar</code> と独立した数値 <code>34</code> の両方に一致し、<code>134</code> や <code>340</code> を誤検出しません）。</li>
+          <li><strong>一括置換バー</strong>：指定範囲・選択分類内のスクリプトを置換して自動保存します（<code>Regex</code> 対応）。</li>
+          <li><strong>分類チェックボックス</strong>：表示・置換する対象種別（<code>Map</code> / <code>Route</code> 移動ルート / <code>Cond</code> 条件分岐 / <code>CE</code> コモン / <code>Battle</code> 戦闘）。</li>
+          <li><strong>Save Whole Map</strong>：現在のマップ内の変更スクリプトをまとめて保存します。</li>
+          <li><strong>スクリプト情報と個別保存</strong>：コマンド番号（<code>Code 355</code>）、行番号範囲（<code>L48-49</code>）、個別 <code>Save</code> ボタン。</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>3. イベントページ（Events）</h2>
+        <div class="img-wrapper">
+          <img src="img/manual_event.png" alt="D_LoadTools Events 画面説明" style="max-width:100%;height:auto;border-radius:6px;border:1px solid #2d2d35;">
+        </div>
+        <div class="img-caption">図 3：イベント実行内容の閲覧・編集画面</div>
+        <ol>
+          <li><strong>ID クイック絞込</strong>：<strong>最優先</strong>で左側のツリーとすべての検索・コマンド絞込の範囲を制限します。</li>
+          <li><strong>内容検索</strong>：マップ横断で文章とスクリプトを検索（<code>;</code> AND 検索対応）。</li>
+          <li><strong>コマンド絞込（Cmd filter）</strong>：RM コマンド番号（例：<code>402</code> や <code>111,122</code>）で絞り込み。ドロップダウンから番号順の定番 30 コマンドを確認・複数選択できます。</li>
+          <li><strong>イベントツリー</strong>：マップ・コモン・戦闘イベントを一覧表示し、文章数（<code>L</code>）とスクリプト数（<code>S</code>）を確認できます。</li>
+          <li><strong>表示フィルタタブ</strong>：右側の表示対象を切り替えます（<code>All</code> / <code>Messages</code> / <code>Scripts</code> / <code>Others</code>）。</li>
+          <li><strong>Save page</strong>：開いているイベントページ上の未保存変更をまとめて保存します。</li>
+          <li><strong>コマンドリスト</strong>：インデント付きで全コマンドを表示。青の <code>L</code>／緑の <code>S</code> 行をクリックするとその場で編集でき、他の行は読み取り専用の生 JSON を確認できます。</li>
+        </ol>
+      </section>
+
+      <div class="tip-box">
+        <strong>便利なヒント</strong>
+        <ul>
+          <li><strong>ID 絞込の書式</strong>：<code>10</code>＝マップ 10 ／ <code>10.5</code>＝イベント 5 ／ <code>10.5.2</code>＝2 ページ目 ／ <code>0.0.3</code>＝全マップの 3 ページ目 ／ <code>1 2</code>＝複数指定 ／ <code>2-5</code>＝範囲 ／ <code>ce3</code>＝コモン 3 ／ <code>tr2</code>＝戦闘 2。</li>
+          <li><strong>検索と置換は完全分離</strong>：<code>;</code> AND 検索はリアルタイム検索ボックス専用であり、一括置換の検索欄には影響しません。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ==================== English ==================== -->
+    <div id="content-en" class="lang-section">
+      <div class="unsupported-box">
+        <strong>⚠ Important Warning (Read Before Use)</strong>
+        <ul>
+          <li><strong>Always back up your original <code>data</code> folder before using this tool</strong> to prevent accidental loss during edits or batch replacements.</li>
+          <li><strong>Every save action</strong> in the tool triggers an automatic reload in the RPG Maker MZ editor.</li>
+          <li>If the editor <strong>does not reload</strong> after saving, the write may have stalled or the CMD window may have gone idle — <strong>try editing another field and saving again</strong> (or refresh the page / restart the tool).</li>
+        </ul>
+      </div>
+
+      <section>
+        <h2>Overview &amp; Startup</h2>
+        <p><code>D_LoadTools</code> is a local 3-in-1 workflow utility for RPG Maker MZ (<strong>Dialogs / Scripts / Events</strong>) sharing one project path, ID filter, and automatic external-change sync.</p>
+        <ul>
+          <li>Run <code>D_LoadTools.bat</code> to start the local server and open <code>http://localhost:3300</code> automatically.</li>
+          <li>Focus the CMD window and press <strong><code>F12</code> (single key)</strong> or <strong><code>Ctrl+C</code></strong> to shut down safely and close the window immediately (no <code>Y/N</code> prompt).</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>1. Dialogs Tab</h2>
+        <div class="img-wrapper">
+          <img src="img/manual_log.png" alt="D_LoadTools Dialogs Annotated Screenshot" style="max-width:100%;height:auto;border-radius:6px;border:1px solid #2d2d35;">
+        </div>
+        <div class="img-caption">Figure 1: Dialog viewer and batch editor</div>
+        <ol>
+          <li><strong>Tool Tabs</strong>: Switch between <code>Dialogs</code>, <code>Scripts</code>, and <code>Events</code>.</li>
+          <li><strong>Save All</strong>: Save all unsaved edits across all three tabs at once.</li>
+          <li><strong>Data Path &amp; Set Path</strong>: Configure the game's <code>data</code> folder (shared across tools and remembered automatically).</li>
+          <li><strong>Language Switcher</strong>: Switch UI language live (<code>繁中</code> / <code>日本語</code> / <code>EN</code>).</li>
+          <li><strong>ID Filter</strong>: Filter by <code>map.event.page</code> (e.g., <code>10.1.2</code>, <code>0.0.3</code> for page 3 only, <code>ce3</code> for common event, <code>tr2</code> for troop, or name keyword).</li>
+          <li><strong>Text Search</strong>: Live filter speaker and dialog text; supports semicolon <code>;</code> multi-keyword AND matching (e.g., <code>dcpic;50</code>).</li>
+          <li><strong>Batch Replace Bar</strong>: Scoped find/replace (blank = all), supporting multi-line paste, <code>Regex</code>, and <code>Text</code> / <code>Name</code> toggles.</li>
+          <li><strong>Save Whole Map</strong>: Save all modified dialog cards in the current map group.</li>
+          <li><strong>Single Card Controls</strong>: Edit speaker name, <code>bk</code> background, <code>win</code> position, <code>+</code> to insert a blank dialog below, and single-card <code>Save</code>.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>2. Scripts Tab</h2>
+        <div class="img-wrapper">
+          <img src="img/manual_script.png" alt="D_LoadTools Scripts Annotated Screenshot" style="max-width:100%;height:auto;border-radius:6px;border:1px solid #2d2d35;">
+        </div>
+        <div class="img-caption">Figure 2: Script viewer and batch replace</div>
+        <ol>
+          <li><strong>ID Filter</strong>: Narrow down by <code>map.event.page</code> or name (synced with Dialogs/Events).</li>
+          <li><strong>Multi-Keyword Search</strong>: Supports <code>;</code> AND matching (<code>dcvar;34</code> requires both <code>dcvar</code> and whole integer <code>34</code>, ignoring <code>134</code> / <code>340</code>).</li>
+          <li><strong>Batch Replace Bar</strong>: Find and replace across matching scripts in the selected scope and categories (supports <code>Regex</code>).</li>
+          <li><strong>Category Toggles</strong>: Choose script sources to display &amp; replace (<code>Map</code> / <code>Route</code> / <code>Cond</code> / <code>CE</code> / <code>Battle</code>).</li>
+          <li><strong>Save Whole Map</strong>: Save all edited scripts in the current map group.</li>
+          <li><strong>Card Info &amp; Save</strong>: Shows command code (e.g., <code>Code 355</code>), line range (<code>L48-49</code>), and single-card <code>Save</code>.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>3. Events Tab</h2>
+        <div class="img-wrapper">
+          <img src="img/manual_event.png" alt="D_LoadTools Events Annotated Screenshot" style="max-width:100%;height:auto;border-radius:6px;border:1px solid #2d2d35;">
+        </div>
+        <div class="img-caption">Figure 3: Event command sequence viewer and inline editor</div>
+        <ol>
+          <li><strong>ID Filter</strong>: <strong>Highest priority</strong> — scopes both the left event tree and all search/command filters.</li>
+          <li><strong>Content Search</strong>: Cross-map search across messages and scripts (supports <code>;</code> AND matching).</li>
+          <li><strong>Cmd Filter</strong>: Filter by RM command code(s) (e.g., <code>402</code> or <code>111,122</code>); open the dropdown to browse 30 common commands sorted by code number.</li>
+          <li><strong>Event Tree</strong>: Browse Maps, Common Events, and Troops with message (<code>L</code>) and script (<code>S</code>) counts.</li>
+          <li><strong>View Filter Tabs</strong>: Filter visible rows on the right (<code>All</code> / <code>Messages</code> / <code>Scripts</code> / <code>Others</code>).</li>
+          <li><strong>Save page</strong>: Save all edited messages and scripts on the open event page.</li>
+          <li><strong>Command List</strong>: Full indented event sequence; click blue <code>L</code> / green <code>S</code> rows to edit inline, or other rows to inspect read-only raw JSON.</li>
+        </ol>
+      </section>
+
+      <div class="tip-box">
+        <strong>Tips</strong>
+        <ul>
+          <li><strong>ID Filter Syntax</strong>: <code>10</code> = Map 10; <code>10.5</code> = Event 5; <code>10.5.2</code> = Page 2; <code>0.0.3</code> = Page 3 across all maps; <code>1 2</code> = list; <code>2-5</code> = range; <code>ce3</code> = Common Event 3; <code>tr2</code> = Troop 2.</li>
+          <li><strong>Search vs. Replace</strong>: The <code>;</code> multi-keyword AND syntax applies only to live search/filter boxes and never affects batch find/replace inputs.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchLang(lang) {
+      const idxMap = { tw: 0, jp: 1, en: 2 };
+      if (!Object.prototype.hasOwnProperty.call(idxMap, lang)) return;
+      document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.lang-btn-tab').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('content-' + lang);
+      if (target) target.classList.add('active');
+      const btns = document.querySelectorAll('.lang-btn-tab');
+      if (btns[idxMap[lang]]) btns[idxMap[lang]].classList.add('active');
+      document.documentElement.lang = lang === 'tw' ? 'zh-Hant' : (lang === 'jp' ? 'ja' : 'en');
+      try { localStorage.setItem('dlt_manual_lang', lang); } catch (e) {}
+    }
+    (function init() {
+      let lang = 'tw';
+      try {
+        const saved = localStorage.getItem('dlt_manual_lang');
+        if (saved && ['tw', 'jp', 'en'].includes(saved)) lang = saved;
+      } catch (e) {}
+      switchLang(lang);
+    })();
+  </script>
+</body>
+</html>
