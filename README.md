@@ -8,7 +8,7 @@
 
 1. **CPM Atlas 核心擴充與範例專案（Demo & 說明書）**
    - **線上說明書與更新日誌**：[前往閱讀 ReadMe (繁中 / 日本語 / English)](https://dcodegames.github.io/RPGmakerMZ-cpm-viewer/ReadMe.html)
-   - **範例專案與外掛下載**：[前往 Releases 下載 CPM_Atlas_v0.60](https://github.com/DCodeGames/RPGmakerMZ-cpm-viewer/releases/tag/CPM_Atlas_v0.60)
+   - **範例專案與外掛下載**：[前往 Releases 下載 CPM_Atlas_v1.0](https://github.com/DCodeGames/RPGmakerMZ-cpm-viewer/releases/tag/CPM_Atlas_v1.0)
 2. **線上版立繪檢視工具（Web Viewer）**
    - **線上開啟（免安裝）**：[https://dcodegames.github.io/RPGmakerMZ-cpm-viewer/cpm-viewer/](https://dcodegames.github.io/RPGmakerMZ-cpm-viewer/cpm-viewer/)
 3. **本地三合一事件 / 腳本 / 台詞檢視編輯工具（D_LoadTools）**
