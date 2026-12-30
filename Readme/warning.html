@@ -46,8 +46,9 @@
           打包部署（Deployment）時若勾選「加密圖像檔案（<code>.rpgmvp</code> / <code>.png_</code>）」，目前尚未經過完整實機測試，可能會在多紋理聚合或預讀階段產生未知讀取異常。建議發布前務必自行實測或保持圖片不加密。
         </li>
         <li>
-          <strong>不支援旋轉切片（<code>rotated: true</code>）與陣列格式 JSON：</strong><br>
-          使用 Aseprite 或 TexturePacker 匯出精靈表時，必須<strong>關閉旋轉（Allow Rotation）</strong>，並採用標準 Hash（物件鍵值對）格式輸出 JSON。
+          <strong>不支援陣列格式 JSON 與打包旋轉切片（<code>rotated: true</code>）：</strong><br>
+          使用 Aseprite 或 TexturePacker 匯出精靈表時，請採用標準 Hash（物件鍵值對）格式並<strong>關閉打包旋轉（Allow Rotation）</strong>。<br>
+          <em>※ 若需讓圖層在遊戲中旋轉，請改用 <code>D_LogicCPM_Rotate</code>（<code>DC_CPM('rot', ...)</code>），執行期槽位旋轉功能已完整支援。</em>
         </li>
         <li>
           <strong>不支援 CPM 原生交叉淡化（<code>CrossFadeFrame</code>）：</strong><br>
@@ -80,8 +81,9 @@
           デプロイメント時に「画像ファイルを暗号化する（<code>.rpgmvp</code> / <code>.png_</code>）」を有効にした場合の動作は現在未検証です。マルチテクスチャ結合やプリロード時に予期せぬ読み込みエラーが発生する可能性があります。
         </li>
         <li>
-          <strong>スプライト回転（<code>rotated: true</code>）および配列形式 JSON 非対応：</strong><br>
-          Aseprite 等でスプライトシートを出力する際は、必ず<strong>回転（Allow Rotation）を無効</strong>にし、Hash（オブジェクト）形式で JSON を出力してください。
+          <strong>配列形式 JSON およびパッキング時の回転スライス（<code>rotated: true</code>）非対応：</strong><br>
+          Aseprite 等でスプライトシートを出力する際は、Hash（オブジェクト）形式で出力し、<strong>パッキング回転（Allow Rotation）を無効</strong>にしてください。<br>
+          <em>※ ゲーム内の実行時回転は <code>D_LogicCPM_Rotate</code>（<code>DC_CPM('rot', ...)</code>）にて正式対応済みです。</em>
         </li>
         <li>
           <strong>CPM 標準のクロスフェード（<code>CrossFadeFrame</code>）非対応：</strong><br>
@@ -114,8 +116,9 @@
           Deploying with RPG Maker MZ's image encryption enabled has not been thoroughly tested and may cause unexpected loading failures during multi-texture aggregation or preloading.
         </li>
         <li>
-          <strong>No Rotated Sprites (<code>rotated: true</code>) or Array-Format JSON:</strong><br>
-          When exporting sprite sheets from Aseprite or TexturePacker, <strong>Allow Rotation must be disabled</strong>, and JSON data must be exported in standard Hash (object) format.
+          <strong>No Array-Format JSON or Packed Rotated Sprites (<code>rotated: true</code>):</strong><br>
+          When exporting sprite sheets from Aseprite or TexturePacker, export JSON in standard Hash (object) format and keep <strong>Allow Rotation disabled</strong>.<br>
+          <em>* Runtime layer rotation in-game is fully supported via <code>D_LogicCPM_Rotate</code> (<code>DC_CPM('rot', ...)</code>).</em>
         </li>
         <li>
           <strong>No CPM Native Cross-Fade (<code>CrossFadeFrame</code>):</strong><br>

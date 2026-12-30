@@ -21,7 +21,7 @@
   </div>
 
   <header>
-    <h1>CPM Atlas System <span class="badge">v0.60</span></h1>
+    <h1>CPM Atlas System <span class="badge">v1.0</span></h1>
     <div class="source-link" style="margin-top: 10px;">
       <a href="../ReadMe.html" data-i18n="back_portal">&larr; 返回入口 / Back to Portal</a>
     </div>
@@ -93,8 +93,8 @@
         <code>cpm</code>：模擬 CPM 原生 Origin 基準點，在相同畫布尺寸下可使 Atlas 與散裝圖片座標完全一致。（註：由於兩者應用定位不同，刻意放大散裝圖片畫布反而會造成效能負優化，建議兩者仍依各自規格定位初始座標。）
       </li>
       <li data-i18n-html="s3_li_3">
-        <strong>多紋理自動聚合與預讀（<code>DC_CPMpreload</code>）：</strong><br>
-        單一角色差分過多時可依序拆分為 <code>cha10a</code>、<code>cha10b</code>、<code>cha10c</code>...，CPM 端維持填寫 <code>cha10/部件路徑</code> 即可。事件演出前呼叫 <code>this.DC_CPMpreload("cha10");</code> 會阻塞等待所有關聯紋理載入完畢（<code>ready</code>），確保切換時序不搶拍。
+        <strong>多紋理自動聚合與預讀（<code>this.DC_CPM('preload', ...)</code>）：</strong><br>
+        單一角色差分過多時可依序拆分為 <code>cha10a</code>、<code>cha10b</code>、<code>cha10c</code>...，CPM 端維持填寫 <code>cha10/部件路徑</code> 即可。事件演出前呼叫 <code>this.DC_CPM('preload', 'cha10');</code> 會阻塞等待所有關聯紋理載入完畢（<code>ready</code>），確保切換時序不搶拍。
       </li>
       <li data-i18n-html="s3_li_4">
         <strong>鏡像翻轉支援：</strong><br>
@@ -103,37 +103,142 @@
     </ul>
   </section>
 
-  <!-- 4. L3. 擴充與輔助插件模組 -->
+  <!-- 4. L3. DC_CPM 統一指令入口（CPM 擴充系列） -->
   <section>
-    <h2 data-i18n="s4_title">L3. 擴充與輔助插件模組</h2>
+    <h2 data-i18n="s4_title">L3. DC_CPM 統一指令入口（CPM 擴充系列）</h2>
 
-    <h3 data-i18n="s4_shake_title">D_LogicCPM_Shake（圖層獨立晃動）</h3>
+    <div class="unsupported-box" data-i18n-html="s4_api_warn">
+      <strong>⚠ API 大改提醒（v1.0）：</strong>
+      本次版本對腳本 API 進行了大幅重構，所有 CPM 擴充機能統一收斂至 <code>DC_CPM</code>（非阻塞）與 <code>this.DC_CPM</code>（阻塞）分派入口。<strong><code>D_LogicCPM.js</code> 必須放在所有 <code>D_LogicCPM_*.js</code> 子模組之前。</strong>
+    </div>
+
+    <h3 data-i18n="s4_all_title">DC_CPM — Atlas 萬用入口（可用指令一覽）</h3>
+    <div class="code-block" data-i18n-html="s4_cheatsheet">// 阻塞指令（須加 this.）
+'preload'   = 預讀資料
+'frame'     = 阻塞動畫
+
+// 非阻塞背景指令（全域呼叫）
+'loop'      = 背景循環動畫
+'loopstop'  = 停止背景循環
+'move'      = 變數平滑補間
+'movestop'  = 停止補間移動
+'shake'     = 圖層獨立晃動
+'rot'       = 部位槽位旋轉
+'route'     = 原生圖片夾層路由
+'routestop' = 清除圖片路由</div>
+
+    <h4 class="sub-mod" data-i18n="s4_atlas_title">D_LogicCPM_Atlas</h4>
+    <p data-i18n-html="s4_atlas_desc">
+      <strong>預讀圖集：</strong><code>this.DC_CPM('preload', 'cha10', 'cha11');</code><br>
+      可傳入一個或多個資料夾／圖集前綴名稱（支援自動聚合 <code>cha10a</code>、<code>cha10b</code>...），阻塞等待所有關聯紋理 <code>ready</code> 後才繼續執行事件。
+    </p>
+
+    <h4 class="sub-mod" data-i18n="s4_shake_title">D_LogicCPM_Shake</h4>
     <p data-i18n-html="s4_shake_desc">
-      突破原生單一演員僅能全體晃動的限制，支援透過 CPM 圖層設定的 <code>name</code> 指定單一或多個圖層獨立晃動：<br>
-      <code>DC_CPMshake('npc,npchair', 6, 8, 30, 90);</code>（參數依序為：圖層名稱或演員 ID、強度、速度、時間幀數、角度）。
+      <strong>獨立晃動：</strong><code>DC_CPM('shake', target, power, speed, duration, rotation);</code><br>
+      <ul>
+        <li><code>target</code>：演員 ID（數字）或字串，如 <code>'3'</code>、<code>'hair'</code>（全演員該部位）、<code>'3:hair'</code>（演員 3 的 hair）、<code>'3,npc,5:back'</code>（逗號多目標）。</li>
+        <li><code>power</code>：晃動強度（預設 <code>5</code>）。</li>
+        <li><code>speed</code>：晃動速度（預設 <code>8</code>）。</li>
+        <li><code>duration</code>：持續幀數（預設 <code>30</code>）。</li>
+        <li><code>rotation</code>：晃動角度 <code>0~360</code>（預設 <code>0</code>）。</li>
+      </ul>
     </p>
 
-    <h3 data-i18n="s4_frame_title">D_LogicCPM_Frame（逐幀序列與背景循環動畫）</h3>
+    <h4 class="sub-mod" data-i18n="s4_frame_title">D_LogicCPM_Frame</h4>
     <p data-i18n-html="s4_frame_desc">
-      提供兩種變數序列驅動模式：<br>
-      1. <strong>事件阻塞式：</strong><code>this.DC_CPMframe(51, [5, 6, 7], 20, 3, false);</code>（循環結束前暫停事件往下執行）。<br>
-      2. <strong>全域背景常駐循環：</strong><code>DC_CPMframeloop(51, [5, 6, 7], 20, 'pp', 10, 5);</code>（支援 <code>'fw'</code> 順播與 <code>'pp'</code> 乒乓模式，可指定循環次數與結束停留值，或透過 <code>DC_CPMframestop(51, 5)</code> 手動停止）。
+      序列 <code>frames</code> 支援陣列與<strong>簡寫展開</strong>：<code>[1,2,3]</code>、<code>'1-6'</code>、<code>'6-1'</code>、<code>'1-4, 7, 10-12'</code>、<code>'1-9:2'</code>（步進 2）。
+      <ul>
+        <li><strong>阻塞序列：</strong><code>this.DC_CPM('frame', vId, frames, waitTime, cycles, autoClear);</code><br>
+          <code>vId</code> 變數 ID｜<code>waitTime</code> 每幀等待幀數｜<code>cycles</code> 循環次數（預設 <code>1</code>；<code>0</code> 無限）｜<code>autoClear</code> 播畢是否清暫存（預設 <code>false</code>）。</li>
+        <li><strong>背景常駐循環：</strong><code>DC_CPM('loop', vId, frames, waitTime, mode, cycles, endVal);</code><br>
+          <code>mode</code>：<code>'fw'</code> 順播（預設）／<code>'pp'</code> 乒乓來回｜<code>cycles</code>：預設 <code>0</code> 無限｜<code>endVal</code>：結束停留值（預設 <code>null</code> 不改）。</li>
+        <li><strong>停止循環：</strong><code>DC_CPM('loopstop', target, resetVal);</code><br>
+          <code>target</code>：變數 ID，或填 <code>999</code> 全停｜<code>resetVal</code>：停止後強制重設值（預設 <code>null</code>）。換地圖自動清空。</li>
+      </ul>
     </p>
 
-    <h3 data-i18n="s4_move_title">D_LogicCPM_Move（平移動畫補間）</h3>
+    <h4 class="sub-mod" data-i18n="s4_move_title">D_LogicCPM_Move</h4>
     <p data-i18n-html="s4_move_desc">
-      透過腳本呼叫 <code>DC_CPMmove("24:=200, 25:-50", 60);</code> 讓指定座標變數在設定幀數內平滑過渡位移（支援 <code>=</code> 絕對定位與 <code>+</code>/<code>-</code> 相對位移）。
+      採用 <code>EaseOutQuad</code> 緩動曲線的變數補間系統；外部手動修改該變數時會自動中止補間。
+      <ul>
+        <li><strong>啟動補間：</strong><code>DC_CPM('move', '1:=800, 2:+50', 60);</code><br>
+          <code>=</code> 絕對定位、<code>+</code>/<code>-</code> 相對位移，可逗號混合多變數；<code>duration</code> 為幀數（<code>0</code> 直接瞬移）。</li>
+        <li><strong>停止補間：</strong><code>DC_CPM('movestop', varId);</code>（<code>varId = 999</code> 全停）。</li>
+      </ul>
     </p>
 
-    <h3 data-i18n="s4_quick_title">D_LogicCPM_QuickSet（開關與變數批次操作）</h3>
-    <p data-i18n-html="s4_quick_desc">
-      提供簡潔的批次腳本指令：<code>DCsw(1, -3)</code>（正數 ON、負數 OFF）、<code>DCvar({ 15: 1, 16: "v17", 18: [1, 2, 3] })</code>（支援固定值、變數指標代入與隨機池抽取）、<code>this.DCssw("A", "-B")</code>（獨立開關）以及 <code>DCfill(0, 10, 11, 12)</code>（批次填充）。
+    <h4 class="sub-mod" data-i18n="s4_rot_title">D_LogicCPM_Rotate</h4>
+    <p data-i18n-html="s4_rot_desc">
+      直接旋轉 CPM 部位槽位，不注入外來節點；狀態綁定在「槽位」而非圖片（不存檔，讀檔時自動清除）。<br>
+      <code>target</code> 寫法：<code>'gear'</code>（全演員）、<code>'2:gear'</code>（僅演員 2）、<code>'gear,wheel'</code>（多目標）。<em>純數字會視為名稱。</em>
+      <ul>
+        <li><code>DC_CPM('rot', 'spin', target, speed);</code> — 持續自轉（度／幀，正數順時針、負數逆時針）。</li>
+        <li><code>DC_CPM('rot', 'stop', target);</code> — 停止自轉，停在目前角度。</li>
+        <li><code>DC_CPM('rot', 'angle', target, deg);</code> — 指定角度（度，不影響自轉速度）。</li>
+        <li><code>DC_CPM('rot', 'center', target, x, y);</code> — 指定旋轉中心（原始畫布座標）；省略座標則還原為切片中心。</li>
+        <li><code>DC_CPM('rot', 'clear', target);</code> — 歸零還原並清除狀態（<code>target = 999</code> 全清）。</li>
+      </ul>
+    </p>
+
+    <h4 class="sub-mod" data-i18n="s4_pic_title">D_LogicCPM_Pic</h4>
+    <p data-i18n-html="s4_pic_desc">
+      使用雙胞胎精靈機制，將原生的「顯示圖片／移動／旋轉／色調／消除」夾進 CPM 指定部位層級之間（設定會寫入存檔，換地圖／讀檔自動還原）。
+      <ul>
+        <li><strong>設定路由：</strong><code>DC_CPM('route', picId, anchor, ...opts);</code><br>
+          <code>picId</code>：原生圖片編號｜<code>anchor</code>：CPM 項目名稱（如 <code>'前髮'</code> 或 <code>'2:眼睛'</code>）<br>
+          <code>opts</code>（順序不拘、可省略）：<code>above</code> 上方（預設）／<code>below</code> 下方｜<code>screen</code> 螢幕座標（預設）／<code>actor</code> 相對演員基準點｜<code>keep</code> 消除圖片後仍保留路由。</li>
+        <li><strong>清除路由：</strong><code>DC_CPM('routestop', target);</code>（圖片編號，或 <code>999</code> 全清並還原為原生圖片）。</li>
+      </ul>
     </p>
   </section>
 
-  <!-- 5. L4. Aseprite 導出規範 -->
+  <!-- 5. L4. D_Native 原生指令系列 -->
   <section>
-    <h2 data-i18n="s5_title">L4. Aseprite 導出規範</h2>
+    <h2 data-i18n="s5_native_title">L4. D_Native 原生指令系列（獨立於 CPM）</h2>
+    <p data-i18n="s5_native_intro">本系列專門強化 RPG Maker MZ 原生的開關、變數、巨集與圖片功能，採無底線駝峰命名，與 <code>DC_CPM</code> 明確區隔。</p>
+
+    <h3 data-i18n="s5_set_title">D_Native_Set（開關與變數批次操作）</h3>
+    <ul>
+      <li data-i18n-html="s5_set_sw"><code>DCsw(10, -11, 'presetKey')</code>：全域開關（正數 ON、負數 OFF，支援巨集識別碼）。</li>
+      <li data-i18n-html="s5_set_ssw"><code>this.DCssw('A', '-B')</code>：獨立開關（當前事件）；亦可指定事件 <code>this.DCssw([10], 'A')</code> 或地圖事件 <code>this.DCssw([19, 10], 'A')</code>。</li>
+      <li data-i18n-html="s5_set_var"><code>DCvar({ 21: 100, 22: 'v3', 23: [1, 2, 3] })</code>：全域變數（支援固定值、<code>'v3'</code> 參照變數代入、陣列隨機抽取，或 <code>DCvar('presetKey')</code> 呼叫巨集）。</li>
+      <li data-i18n-html="s5_set_fill"><code>DCfill(999, 62, 63, 64)</code>：將同一數值批次填入多個變數。</li>
+    </ul>
+
+    <h3 data-i18n="s5_macro_title">D_Native_Macro（全域預設巨集庫）</h3>
+    <p data-i18n-html="s5_macro_desc">
+      集中管理 <code>window.DC_SETS</code> 預設組合，可在插件參數 <code>PresetList</code> 視覺化設定，或用腳本動態註冊：<code>DC_registerMacro('pose_a', { variables: '21:800, 22:-400', switches: [12] });</code>（亦支援函式動態計算）。
+    </p>
+
+    <h3 data-i18n="s5_pic_title">D_Native_Pic — DCpic 原生圖片統一控制</h3>
+    <p data-i18n-html="s5_pic_intro">
+      強化原生 <code>Game_Picture</code> 的逐格循環動畫與座標來回位移（同一 <code>picId</code> 可同時持有逐格／位移／淡出任務；新遊戲與讀檔自動清空）：
+    </p>
+    <div class="code-block" data-i18n-html="s5_pic_overview">'loop'     → DCpic('loop', picId, x, y, size, aniId, frames, waitTime, mode, cycles)
+'loopstop' → DCpic('loopstop', target, fadeTime, onComplete)
+'move'     → DCpic('move', picId, [sx, sy], [ex, ey], duration, easing, cycles)
+'movestop' → DCpic('movestop', target, fadeTime, onComplete)</div>
+    <ul>
+      <li data-i18n-html="s5_pic_loop">
+        <strong>逐格圖檔循環（<code>'loop'</code>）：</strong>圖片路徑固定為 <code>img/pictures/picloop/{aniId}/{frame}.png</code>。<br>
+        <code>x / y / size</code> 支援數字或字串變數 <code>'v23'</code>（<code>size</code> 預設 <code>100</code>）｜<code>frames</code> 支援陣列與簡寫（<code>'1-6'</code>、<code>'1-4, 7'</code>、<code>'1-9:2'</code>）｜<code>mode</code>：<code>'fw'</code> 順播（預設）／<code>'pp'</code> 乒乓｜<code>cycles</code>：<code>0</code> 無限。
+      </li>
+      <li data-i18n-html="s5_pic_loopstop">
+        <strong>停止逐格循環（<code>'loopstop'</code>）：</strong><code>target</code> 正數停並保留定格、負數停並移除（<code>999</code> 全保留、<code>-999</code> 全移除）；負數目標且 <code>fadeTime &gt; 0</code> 時會原地淡出後移除，完成後執行 <code>onComplete</code>。
+      </li>
+      <li data-i18n-html="s5_pic_move">
+        <strong>座標來回位移（<code>'move'</code>）：</strong><code>[sx, sy]</code> 起點、<code>[ex, ey]</code> 終點（元素支援數字或 <code>'v23'</code>）；<code>duration</code> 單趟幀數；<code>easing</code>：<code>'='</code> 線性／<code>'i'</code> 緩入／<code>'o'</code> 緩出／<code>'io'</code> 緩入緩出（預設）；<code>cycles</code>：<code>0</code> 無限。運行中重呼會於折返時無縫套用新參數。
+      </li>
+      <li data-i18n-html="s5_pic_movestop">
+        <strong>停止位移循環（<code>'movestop'</code>）：</strong><code>target</code>、<code>fadeTime</code> 與 <code>onComplete</code> 規則與 <code>'loopstop'</code> 完全相同（正數保留、負數移除、<code>999 / -999</code> 全體）。
+      </li>
+    </ul>
+  </section>
+
+  <!-- 6. L5. Aseprite 導出規範 -->
+  <section>
+    <h2 data-i18n="s5_title">L5. Aseprite 導出規範</h2>
     <p data-i18n="s5_desc">請參考範例專案內的 Aseprite 範本，輸出精靈表時請遵循以下參數設定：</p>
 
     <div class="img-wrapper">
