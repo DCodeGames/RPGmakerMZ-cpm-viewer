@@ -21,7 +21,7 @@
   </div>
 
   <header>
-    <h1>CPM Atlas System <span class="badge" id="header-ver-badge">v0.60</span></h1>
+    <h1>CPM Atlas System <span class="badge" id="header-ver-badge">v1.0</span></h1>
     <div class="source-link" style="margin-top: 12px;">
       Primary Dependency: <a href="https://triacontane.blogspot.com/" target="_blank" rel="noopener noreferrer">トリアコンタンのRPGツクールMV / MZ プラグイン報告所 (CharacterPictureManager)</a>
     </div>
@@ -135,11 +135,12 @@
     const versions = Array.isArray(window.UPDATE_VERSIONS) ? window.UPDATE_VERSIONS : [];
     if (versions.length === 0) return;
 
-    // 自動將頂部版本標籤同步為清單第一個版本 (例如 "060" -> "v0.60")
+    // 自動將頂部版本標籤同步為清單第一個版本 (例如 "100" -> "v1.0", "060" -> "v0.60")
     const latest = String(versions[0]);
     const badgeEl = document.getElementById("header-ver-badge");
     if (badgeEl && /^\d{3}$/.test(latest)) {
-      badgeEl.textContent = "v" + latest[0] + "." + latest.slice(1);
+      const minor = latest.slice(1);
+      badgeEl.textContent = "v" + latest[0] + "." + (minor === "00" ? "0" : minor);
     }
 
     let loadedCount = 0;
