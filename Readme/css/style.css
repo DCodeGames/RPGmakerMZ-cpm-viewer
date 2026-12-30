@@ -122,6 +122,15 @@ h2 {
   margin-bottom: 16px;
 }
 
+h4.sub-mod {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  margin: 18px 0 6px;
+  padding-left: 9px;
+  border-left: 3px solid var(--accent);
+  font-weight: 600;
+}
+
 h3 {
   font-size: 1.1rem;
   color: var(--accent);
