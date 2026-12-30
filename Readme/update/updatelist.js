@@ -1,1 +1,1 @@
-window.UPDATE_VERSIONS = ["060"];
+window.UPDATE_VERSIONS = ["100", "060"];
